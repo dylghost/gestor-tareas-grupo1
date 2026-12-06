@@ -39,7 +39,11 @@ while (!salir)
 static void EliminarTarea(List<Tarea> tareas)
 {
     Console.Write("Numero de la tarea: ");
-    var numero = int.Parse(Console.ReadLine() ?? "0");
+    if (!int.TryParse(Console.ReadLine(), out var numero) || numero < 1 || numero > tareas.Count)
+    {
+        Console.WriteLine("Numero de tarea no valido.");
+        return;
+    }
     tareas.RemoveAt(numero - 1);
 }
 
