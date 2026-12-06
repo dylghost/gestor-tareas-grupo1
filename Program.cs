@@ -38,12 +38,18 @@ while (!salir)
 
 static void ListarTareas(List<Tarea> tareas)
 {
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas registradas.");
+        return;
+    }
     var ordenadas = tareas
         .Select((t, i) => (Tarea: t, Numero: i + 1))
         .OrderBy(x => x.Tarea.Prioridad);
     foreach (var x in ordenadas)
     {
-        Console.WriteLine($"{x.Numero}. (P{x.Tarea.Prioridad}) {x.Tarea.Nombre}");
+        var estado = x.Tarea.Hecha ? "[x]" : "[ ]";
+        Console.WriteLine($"{x.Numero}. {estado} (P{x.Tarea.Prioridad}) {x.Tarea.Nombre}");
     }
 }
 
