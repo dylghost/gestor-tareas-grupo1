@@ -1,4 +1,4 @@
-﻿var tareas = new List<Tarea>();
+var tareas = new List<Tarea>();
 var salir = false;
 
 while (!salir)
@@ -15,7 +15,7 @@ while (!salir)
     switch (Console.ReadLine())
     {
         case "1":
-            Console.WriteLine("Opcion pendiente de implementar.");
+            AgregarTarea(tareas);
             break;
         case "2":
             Console.WriteLine("Opcion pendiente de implementar.");
@@ -34,6 +34,25 @@ while (!salir)
             Console.WriteLine("Opcion no valida.");
             break;
     }
+}
+
+static void AgregarTarea(List<Tarea> tareas)
+{
+    Console.Write("Nombre de la tarea: ");
+    var nombre = (Console.ReadLine() ?? "").Trim();
+    if (nombre == "")
+    {
+        Console.WriteLine("El nombre no puede estar vacio.");
+        return;
+    }
+    Console.Write("Prioridad (1 a 3): ");
+    if (!int.TryParse(Console.ReadLine(), out var prioridad) || prioridad < 1 || prioridad > 3)
+    {
+        Console.WriteLine("Prioridad no valida. Debe ser un numero de 1 a 3.");
+        return;
+    }
+    tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+    Console.WriteLine("Tarea agregada.");
 }
 
 class Tarea
