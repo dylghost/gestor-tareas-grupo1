@@ -18,7 +18,7 @@ while (!salir)
             AgregarTarea(tareas);
             break;
         case "2":
-            Console.WriteLine("Opcion pendiente de implementar.");
+            ListarTareas(tareas);
             break;
         case "3":
             Console.WriteLine("Opcion pendiente de implementar.");
@@ -33,6 +33,23 @@ while (!salir)
         default:
             Console.WriteLine("Opcion no valida.");
             break;
+    }
+}
+
+static void ListarTareas(List<Tarea> tareas)
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas registradas.");
+        return;
+    }
+    var ordenadas = tareas
+        .Select((t, i) => (Tarea: t, Numero: i + 1))
+        .OrderBy(x => x.Tarea.Prioridad);
+    foreach (var x in ordenadas)
+    {
+        var estado = x.Tarea.Hecha ? "[x]" : "[ ]";
+        Console.WriteLine($"{x.Numero}. {estado} (P{x.Tarea.Prioridad}) {x.Tarea.Nombre}");
     }
 }
 
