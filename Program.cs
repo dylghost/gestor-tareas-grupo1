@@ -1,4 +1,4 @@
-﻿var tareas = new List<Tarea>();
+var tareas = new List<Tarea>();
 var salir = false;
 
 while (!salir)
@@ -34,6 +34,13 @@ while (!salir)
             Console.WriteLine("Opcion no valida.");
             break;
     }
+}
+
+static void AgregarTarea(List<Tarea> tareas)
+{
+    Console.Write("Nombre de la tarea: ");
+    var nombre = Console.ReadLine() ?? "";
+    tareas.Add(new Tarea { Nombre = nombre, Prioridad = 1 });
 }
 
 class Tarea
