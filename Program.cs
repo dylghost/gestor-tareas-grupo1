@@ -1,4 +1,4 @@
-﻿var tareas = new List<Tarea>();
+var tareas = new List<Tarea>();
 var salir = false;
 
 while (!salir)
@@ -33,6 +33,14 @@ while (!salir)
         default:
             Console.WriteLine("Opcion no valida.");
             break;
+    }
+}
+
+static void ListarTareas(List<Tarea> tareas)
+{
+    foreach (var t in tareas)
+    {
+        Console.WriteLine($"{t.Nombre}");
     }
 }
 
