@@ -18,7 +18,7 @@ while (!salir)
             Console.WriteLine("Opcion pendiente de implementar.");
             break;
         case "2":
-            Console.WriteLine("Opcion pendiente de implementar.");
+            ListarTareas(tareas);
             break;
         case "3":
             Console.WriteLine("Opcion pendiente de implementar.");
