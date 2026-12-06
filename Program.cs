@@ -45,6 +45,7 @@ static void MarcarHecha(List<Tarea> tareas)
         return;
     }
     tareas[numero - 1].Hecha = true;
+    Console.WriteLine($"Tarea '{tareas[numero - 1].Nombre}' marcada como hecha.");
 }
 
 class Tarea
