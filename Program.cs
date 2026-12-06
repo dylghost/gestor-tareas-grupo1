@@ -45,7 +45,14 @@ static void AgregarTarea(List<Tarea> tareas)
         Console.WriteLine("El nombre no puede estar vacio.");
         return;
     }
-    tareas.Add(new Tarea { Nombre = nombre, Prioridad = 1 });
+    Console.Write("Prioridad (1 a 3): ");
+    if (!int.TryParse(Console.ReadLine(), out var prioridad) || prioridad < 1 || prioridad > 3)
+    {
+        Console.WriteLine("Prioridad no valida. Debe ser un numero de 1 a 3.");
+        return;
+    }
+    tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+    Console.WriteLine("Tarea agregada.");
 }
 
 class Tarea
