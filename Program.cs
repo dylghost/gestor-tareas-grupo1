@@ -44,7 +44,9 @@ static void EliminarTarea(List<Tarea> tareas)
         Console.WriteLine("Numero de tarea no valido.");
         return;
     }
+    var nombre = tareas[numero - 1].Nombre;
     tareas.RemoveAt(numero - 1);
+    Console.WriteLine($"Tarea '{nombre}' eliminada.");
 }
 
 class Tarea
