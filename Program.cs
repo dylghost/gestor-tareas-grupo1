@@ -38,9 +38,12 @@ while (!salir)
 
 static void ListarTareas(List<Tarea> tareas)
 {
-    foreach (var t in tareas)
+    var ordenadas = tareas
+        .Select((t, i) => (Tarea: t, Numero: i + 1))
+        .OrderBy(x => x.Tarea.Prioridad);
+    foreach (var x in ordenadas)
     {
-        Console.WriteLine($"{t.Nombre}");
+        Console.WriteLine($"{x.Numero}. (P{x.Tarea.Prioridad}) {x.Tarea.Nombre}");
     }
 }
 
