@@ -24,7 +24,7 @@ while (!salir)
             Console.WriteLine("Opcion pendiente de implementar.");
             break;
         case "4":
-            Console.WriteLine("Opcion pendiente de implementar.");
+            EliminarTarea(tareas);
             break;
         case "5":
             salir = true;
