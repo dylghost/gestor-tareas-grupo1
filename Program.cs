@@ -21,7 +21,7 @@ while (!salir)
             ListarTareas(tareas);
             break;
         case "3":
-            Console.WriteLine("Opcion pendiente de implementar.");
+            MarcarHecha(tareas);
             break;
         case "4":
             Console.WriteLine("Opcion pendiente de implementar.");
@@ -34,6 +34,18 @@ while (!salir)
             Console.WriteLine("Opcion no valida.");
             break;
     }
+}
+
+static void MarcarHecha(List<Tarea> tareas)
+{
+    Console.Write("Numero de la tarea: ");
+    if (!int.TryParse(Console.ReadLine(), out var numero) || numero < 1 || numero > tareas.Count)
+    {
+        Console.WriteLine("Numero de tarea no valido.");
+        return;
+    }
+    tareas[numero - 1].Hecha = true;
+    Console.WriteLine($"Tarea '{tareas[numero - 1].Nombre}' marcada como hecha.");
 }
 
 static void ListarTareas(List<Tarea> tareas)
