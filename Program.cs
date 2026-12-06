@@ -15,13 +15,13 @@ while (!salir)
     switch (Console.ReadLine())
     {
         case "1":
-            Console.WriteLine("Opcion pendiente de implementar.");
+            AgregarTarea(tareas);
             break;
         case "2":
-            Console.WriteLine("Opcion pendiente de implementar.");
+            ListarTareas(tareas);
             break;
         case "3":
-            Console.WriteLine("Opcion pendiente de implementar.");
+            MarcarHecha(tareas);
             break;
         case "4":
             EliminarTarea(tareas);
@@ -37,6 +37,9 @@ while (!salir)
 }
 
 static void EliminarTarea(List<Tarea> tareas)
+}
+
+static void MarcarHecha(List<Tarea> tareas)
 {
     Console.Write("Numero de la tarea: ");
     if (!int.TryParse(Console.ReadLine(), out var numero) || numero < 1 || numero > tareas.Count)
@@ -47,6 +50,46 @@ static void EliminarTarea(List<Tarea> tareas)
     var nombre = tareas[numero - 1].Nombre;
     tareas.RemoveAt(numero - 1);
     Console.WriteLine($"Tarea '{nombre}' eliminada.");
+}
+
+    tareas[numero - 1].Hecha = true;
+    Console.WriteLine($"Tarea '{tareas[numero - 1].Nombre}' marcada como hecha.");
+}
+
+static void ListarTareas(List<Tarea> tareas)
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas registradas.");
+        return;
+    }
+    var ordenadas = tareas
+        .Select((t, i) => (Tarea: t, Numero: i + 1))
+        .OrderBy(x => x.Tarea.Prioridad);
+    foreach (var x in ordenadas)
+    {
+        var estado = x.Tarea.Hecha ? "[x]" : "[ ]";
+        Console.WriteLine($"{x.Numero}. {estado} (P{x.Tarea.Prioridad}) {x.Tarea.Nombre}");
+    }
+}
+
+static void AgregarTarea(List<Tarea> tareas)
+{
+    Console.Write("Nombre de la tarea: ");
+    var nombre = (Console.ReadLine() ?? "").Trim();
+    if (nombre == "")
+    {
+        Console.WriteLine("El nombre no puede estar vacio.");
+        return;
+    }
+    Console.Write("Prioridad (1 a 3): ");
+    if (!int.TryParse(Console.ReadLine(), out var prioridad) || prioridad < 1 || prioridad > 3)
+    {
+        Console.WriteLine("Prioridad no valida. Debe ser un numero de 1 a 3.");
+        return;
+    }
+    tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+    Console.WriteLine("Tarea agregada.");
 }
 
 class Tarea
