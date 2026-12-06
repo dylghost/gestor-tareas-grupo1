@@ -1,4 +1,4 @@
-﻿var tareas = new List<Tarea>();
+var tareas = new List<Tarea>();
 var salir = false;
 
 while (!salir)
@@ -34,6 +34,13 @@ while (!salir)
             Console.WriteLine("Opcion no valida.");
             break;
     }
+}
+
+static void EliminarTarea(List<Tarea> tareas)
+{
+    Console.Write("Numero de la tarea: ");
+    var numero = int.Parse(Console.ReadLine() ?? "0");
+    tareas.RemoveAt(numero - 1);
 }
 
 class Tarea
