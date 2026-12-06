@@ -24,7 +24,7 @@ while (!salir)
             MarcarHecha(tareas);
             break;
         case "4":
-            Console.WriteLine("Opcion pendiente de implementar.");
+            EliminarTarea(tareas);
             break;
         case "5":
             salir = true;
@@ -33,35 +33,6 @@ while (!salir)
         default:
             Console.WriteLine("Opcion no valida.");
             break;
-    }
-}
-
-static void MarcarHecha(List<Tarea> tareas)
-{
-    Console.Write("Numero de la tarea: ");
-    if (!int.TryParse(Console.ReadLine(), out var numero) || numero < 1 || numero > tareas.Count)
-    {
-        Console.WriteLine("Numero de tarea no valido.");
-        return;
-    }
-    tareas[numero - 1].Hecha = true;
-    Console.WriteLine($"Tarea '{tareas[numero - 1].Nombre}' marcada como hecha.");
-}
-
-static void ListarTareas(List<Tarea> tareas)
-{
-    if (tareas.Count == 0)
-    {
-        Console.WriteLine("No hay tareas registradas.");
-        return;
-    }
-    var ordenadas = tareas
-        .Select((t, i) => (Tarea: t, Numero: i + 1))
-        .OrderBy(x => x.Tarea.Prioridad);
-    foreach (var x in ordenadas)
-    {
-        var estado = x.Tarea.Hecha ? "[x]" : "[ ]";
-        Console.WriteLine($"{x.Numero}. {estado} (P{x.Tarea.Prioridad}) {x.Tarea.Nombre}");
     }
 }
 
@@ -82,6 +53,48 @@ static void AgregarTarea(List<Tarea> tareas)
     }
     tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     Console.WriteLine("Tarea agregada.");
+}
+
+static void ListarTareas(List<Tarea> tareas)
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas registradas.");
+        return;
+    }
+    var ordenadas = tareas
+        .Select((t, i) => (Tarea: t, Numero: i + 1))
+        .OrderBy(x => x.Tarea.Prioridad);
+    foreach (var x in ordenadas)
+    {
+        var estado = x.Tarea.Hecha ? "[x]" : "[ ]";
+        Console.WriteLine($"{x.Numero}. {estado} (P{x.Tarea.Prioridad}) {x.Tarea.Nombre}");
+    }
+}
+
+static void MarcarHecha(List<Tarea> tareas)
+{
+    Console.Write("Numero de la tarea: ");
+    if (!int.TryParse(Console.ReadLine(), out var numero) || numero < 1 || numero > tareas.Count)
+    {
+        Console.WriteLine("Numero de tarea no valido.");
+        return;
+    }
+    tareas[numero - 1].Hecha = true;
+    Console.WriteLine($"Tarea '{tareas[numero - 1].Nombre}' marcada como hecha.");
+}
+
+static void EliminarTarea(List<Tarea> tareas)
+{
+    Console.Write("Numero de la tarea: ");
+    if (!int.TryParse(Console.ReadLine(), out var numero) || numero < 1 || numero > tareas.Count)
+    {
+        Console.WriteLine("Numero de tarea no valido.");
+        return;
+    }
+    var nombre = tareas[numero - 1].Nombre;
+    tareas.RemoveAt(numero - 1);
+    Console.WriteLine($"Tarea '{nombre}' eliminada.");
 }
 
 class Tarea
