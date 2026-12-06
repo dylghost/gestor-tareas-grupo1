@@ -34,6 +34,7 @@ while (!salir)
             Console.WriteLine("Opcion no valida.");
             break;
     }
+}
 
 static void AgregarTarea(List<Tarea> tareas)
 {
