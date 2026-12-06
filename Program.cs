@@ -39,7 +39,12 @@ while (!salir)
 static void AgregarTarea(List<Tarea> tareas)
 {
     Console.Write("Nombre de la tarea: ");
-    var nombre = Console.ReadLine() ?? "";
+    var nombre = (Console.ReadLine() ?? "").Trim();
+    if (nombre == "")
+    {
+        Console.WriteLine("El nombre no puede estar vacio.");
+        return;
+    }
     tareas.Add(new Tarea { Nombre = nombre, Prioridad = 1 });
 }
 
